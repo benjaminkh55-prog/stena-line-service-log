@@ -1,34 +1,61 @@
-
 # Stena Line – Service Issue Management System
 
 ## About the Project
 
-This project aims to develop a simple system for reporting and managing service-related issues on Stena Line ferries and in port terminals.
+This project is a prototype of a service issue management system for Stena Line ferries and port terminals.
 
-The goal is to make it easier for staff to report problems, share information between shifts and identify recurring issues.
+The purpose is to help staff report service-related problems, track their status, share information between shifts and identify recurring issues.
 
-## Users
+## Live Application
 
-- Onboard staff
-- Port staff
-- Shift managers
-- Route managers
+[Open the deployed application](https://benjaminkh55-prog.github.io/stena-line-service-log/)
+
+## User Roles
+
+The system is designed for the following user roles:
+
+- **Onboard staff** – Reports service and comfort issues onboard ferries.
+- **Port staff** – Reports issues in port terminals.
+- **Shift manager** – Follows up on reported issues and coordinates shift handovers.
+- **Route manager** – Reviews recurring problems and service information across routes.
+
+**Prototype limitation:** These roles are currently documented as intended user groups. Separate user accounts, login functionality and role-based access control have not yet been implemented.
 
 ## Main Features
 
 - Report service-related issues.
-- Connect issues to specific departures.
+- Connect issues to specific departures and ferries.
 - Set priority levels.
 - Track issue statuses.
-- Share information between shifts.
-- View statistics and recurring problems.
-- Create short messages for passengers.
+- Create passenger information messages.
+- Write shift handover notes.
+- View issue statistics.
 
-## Scope
+## Test Accounts
 
-The system focuses on service and comfort-related issues.
+The current prototype does not have a login system. Therefore, no functional test accounts or passwords are configured yet.
 
-Safety reporting at sea is excluded.
+## How to Run Locally
+
+The project is a static HTML prototype.
+
+1. Clone the repository:
+
+   `git clone https://github.com/benjaminkh55-prog/stena-line-service-log.git`
+
+2. Open the project folder.
+
+3. Open `prototype/index.html` in a web browser.
+
+Alternatively, open a terminal in the `prototype` folder and run:
+
+`python -m http.server 8000`
+
+4. Open `http://localhost:8000` in your browser.
+
+## Project Board
+
+[View the GitHub Project](https://github.com/users/benjaminkh55-prog/projects/1)
 
 ## Documentation
 
@@ -38,6 +65,10 @@ Safety reporting at sea is excluded.
 - [04 – User Roles](docs/04-user-roles.md)
 - [05 – Workflow](docs/05-workflow.md)
 - [06 – Questions and Assumptions](docs/06-questions-and-assumptions.md)
+
+## Project Scope
+
+The system focuses on service and comfort-related issues. Safety reporting at sea is excluded.
 
 ## AI Log
 
