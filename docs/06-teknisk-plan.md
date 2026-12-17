@@ -34,23 +34,27 @@ The system must support four user roles:
 Access must be restricted by both role and authorised area.
 
 ### Onboard Staff
+
 - Can report onboard issues.
 - Can view issues belonging to their assigned vessel.
 - Can add permitted updates.
 - Cannot close or finalise issues unless also authorised as a shift manager.
 
 ### Port Staff
+
 - Can report terminal issues.
 - Can view issues belonging to their assigned terminal.
 - Can add permitted updates.
 - Cannot access vessel departure issues outside their authorised permissions.
 
 ### Shift Manager
+
 - Can review and manage issues within their authorised area.
 - Is the only role permitted to close or finalise issues.
 - Is the only role permitted to publish passenger information messages.
 
 ### Route Manager
+
 - Can view recurring issue statistics for relevant vessels.
 - Does not automatically receive permission to close issues or publish passenger messages.
 
@@ -89,17 +93,17 @@ The data model must support this distinction and prevent incorrect associations.
 The system must use exactly six issue categories:
 
 1. Cabin
-2. Restaurant/Shop
+2. Restaurant / Shop
 3. Cleaning
-4. Signage/Wayfinding
-5. Technology/Wi-Fi
+4. Signage / Finding Your Way
+5. Technology / Wi-Fi
 6. Other
 
 The system must use exactly three issue statuses:
 
 - Open
 - Resolved
-- Cannot be resolved onboard
+- Cannot Be Resolved Onboard
 
 Only shift managers may close or finalise issues.
 
@@ -112,6 +116,7 @@ One shift corresponds to one departure.
 When a departure ends, all onboard issues that remain Open must remain available for follow-up during the next departure.
 
 The system must preserve:
+
 - Original issue information.
 - Previous updates.
 - Status changes.
@@ -175,6 +180,7 @@ The final technology choices must be aligned with the existing repository and co
 The proposed architecture contains:
 
 ### Frontend
+
 - Responsive web interface.
 - Forms for reporting and updating issues.
 - Issue lists and issue details.
@@ -182,6 +188,7 @@ The proposed architecture contains:
 - Statistics view for route managers.
 
 ### Backend
+
 - Authentication and authorisation.
 - Issue creation and update logic.
 - Validation of categories, statuses and operational areas.
@@ -190,6 +197,7 @@ The proposed architecture contains:
 - Passenger message validation and publication permissions.
 
 ### Database
+
 - Employee accounts and roles.
 - Vessels and departures.
 - Terminals.
