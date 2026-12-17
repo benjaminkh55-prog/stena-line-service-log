@@ -1,291 +1,268 @@
-# 03 – User Stories
+# 03 – Use Cases
 
-This document describes the functional user stories and misuse cases for the Stena Line Service Issue Management System. The stories are based on the customer decisions and agreed project scope.
+## 1. Purpose
 
-## 1. MoSCoW Priorities
+This document describes the main interactions between users and the Stena Line Service Log.
 
-- **Must:** Essential for the system to meet the customer's requirements.
-- **Should:** Important, but the system can operate without it initially.
-- **Could:** Useful improvement if time and resources allow.
-- **Won't:** Not included in the current scope.
+It defines the actors, preconditions, main flows and alternative flows for the system's key use cases.
 
----
+These use cases are based on the customer's confirmed requirements and describe the intended system behaviour, not necessarily features already implemented in the prototype.
 
-## 2. Functional User Stories
+## 2. Actors
 
-### US-01 – Individual Employee Login
+| Actor | Description |
+|---|---|
+| Onboard Staff | Reports and follows up on service issues on an assigned vessel. |
+| Port Staff | Reports and follows up on service issues at an assigned terminal. |
+| Shift Manager | Reviews and manages issues, closes or finalises issues, and publishes passenger information messages. |
+| Route Manager | Reviews recurring issue statistics for vessels on the route. |
 
-**As an** employee,  
-**I want** to log in using my own account on my work phone,  
-**so that** my access and actions are associated with me.
+## 3. Use Case UC-01 – Report an Onboard Issue
 
-**Acceptance criteria:**
-- Given that I have a valid employee account, when I enter my login details, then I can access the system.
-- Given that I enter invalid login details, when I try to log in, then access is denied.
-- Given that I am logged in, when I use the system, then my actions are associated with my account.
+**Primary actor:** Onboard Staff
 
-**Priority:** Must
+**Goal:** Report a service-related problem on a vessel.
 
-### US-02 – Role-Based Access
+**Preconditions:**
+- The employee is logged in.
+- The employee has access to the relevant vessel.
 
-**As an** employee,  
-**I want** to see only the information and functions relevant to my role,  
-**so that** information is restricted to authorised users.
+**Main flow:**
+1. The employee opens the issue reporting function.
+2. The employee enters a title and description.
+3. The employee selects one of the six issue categories.
+4. The employee enters the issue location.
+5. The system connects the issue to the employee's authorised vessel and current departure.
+6. The system records the issue with the status Open.
+7. The issue becomes available to authorised users.
 
-**Acceptance criteria:**
-- Given that I am onboard staff, when I log in, then I can access information about my assigned vessel.
-- Given that I am port staff, when I log in, then I can access information about my assigned terminal.
-- Given that I am a shift manager, when I log in, then I can access the management functions for my area of responsibility.
-- Given that I am a route manager, when I log in, then I can access the relevant statistics and reports.
+**Alternative flows:**
+- If required information is missing, the system asks the employee to complete it.
+- If the employee does not have access to the vessel, the system prevents the report from being submitted.
 
-**Priority:** Must
+**Postcondition:** The onboard issue is registered and available for follow-up.
 
-### US-03 – Report an Onboard Service Issue
+## 4. Use Case UC-02 – Report a Terminal Issue
 
-**As an** onboard employee,  
-**I want** to report a service issue on my vessel,  
-**so that** the problem can be followed up and resolved.
+**Primary actor:** Port Staff
 
-**Acceptance criteria:**
-- Given that I am logged in as onboard staff, when I create a report, then I can enter a title, description, category and location.
-- Given that I submit an onboard issue, when it is saved, then it is connected to my vessel and the current departure.
-- Given that I report an issue, when it is created, then its initial status is Open.
+**Goal:** Report a service-related problem at a terminal.
 
-**Priority:** Must
+**Preconditions:**
+- The employee is logged in.
+- The employee has access to the relevant terminal.
 
-### US-04 – Report a Terminal Issue Separately
+**Main flow:**
+1. The employee opens the issue reporting function.
+2. The employee enters a title and description.
+3. The employee selects one of the six issue categories.
+4. The employee enters the issue location.
+5. The system connects the issue to the employee's authorised terminal.
+6. The system records the issue with the status Open.
+7. The issue becomes available to authorised users within the terminal's access area.
 
-**As a** port employee,  
-**I want** to report a problem in my assigned terminal,  
-**so that** terminal problems can be managed separately from vessel departures.
+**Alternative flows:**
+- If required information is missing, the system asks the employee to complete it.
+- If the employee does not have access to the terminal, the system prevents the report from being submitted.
 
-**Acceptance criteria:**
-- Given that I am logged in as port staff, when I report a terminal problem, then it is connected to my assigned terminal.
-- Given that I create a terminal report, when it is saved, then it is not connected to a vessel departure.
-- Given that I am not authorised for another terminal, when I try to access its reports, then access is denied.
+**Postcondition:** The terminal issue is registered without being linked to a vessel departure.
 
-**Priority:** Must
+## 5. Use Case UC-03 – View Issues
 
-### US-05 – Select an Issue Category
+**Primary actor:** Onboard Staff, Port Staff or Shift Manager
 
-**As an** employee,  
-**I want** to select a category when reporting an issue,  
-**so that** problems can be organised and analysed consistently.
+**Goal:** View issues within the user's authorised area.
 
-**Acceptance criteria:**
-- Given that I create an issue, when I select a category, then I can choose from the following six categories:
-  - Cabin
-  - Restaurant/Shop
-  - Cleaning
-  - Signage/Wayfinding
-  - Technology/Wi-Fi
-  - Other
-- Given that I submit an issue, when it is saved, then exactly one category is associated with it.
+**Preconditions:**
+- The user is logged in.
 
-**Priority:** Must
+**Main flow:**
+1. The user opens the issue list.
+2. The system identifies the user's role and authorised area.
+3. The system displays the issues the user is permitted to access.
+4. The user opens an issue to view its details and history.
 
-### US-06 – View Relevant Issues
+**Alternative flows:**
+- If no issues are available, the system displays an empty list.
+- If the user attempts to access an issue outside their authorised area, access is denied.
 
-**As an** employee,  
-**I want** to view issues relevant to my vessel or terminal,  
-**so that** I can understand which problems need attention.
+**Postcondition:** The user has viewed the permitted issue information.
 
-**Acceptance criteria:**
-- Given that I am onboard staff, when I view issues, then I see issues belonging to my vessel.
-- Given that I am port staff, when I view issues, then I see issues belonging to my terminal.
-- Given that I am a shift manager, when I view issues, then I can see the issues within my responsibility.
-- Given that I do not have permission to access an issue, when I try to open it, then access is denied.
+## 6. Use Case UC-04 – Add an Issue Update
 
-**Priority:** Must
+**Primary actor:** An authorised employee
 
-### US-07 – Update Issue Information
+**Goal:** Add information about an existing issue.
 
-**As an** employee,  
-**I want** to add relevant information to an existing issue,  
-**so that** other employees and shift managers can follow its progress.
+**Preconditions:**
+- The user is logged in.
+- The user has permission to access the issue.
 
-**Acceptance criteria:**
-- Given that I have access to an issue, when I add an update, then the update is associated with that issue.
-- Given that I add an update, when it is saved, then the update is associated with my employee account.
-- Given that I am not authorised to close an issue, when I try to close it, then the system denies the action.
+**Main flow:**
+1. The user opens an issue.
+2. The user enters an update or additional information.
+3. The system saves the update.
+4. The system records which employee added the update.
+5. The update becomes part of the issue history.
 
-**Priority:** Must
+**Alternative flows:**
+- If the user does not have access, the system prevents the update.
+- If the update is empty or invalid, the system asks the user to correct it.
 
-### US-08 – Manage Issue Statuses
+**Postcondition:** The issue history contains the new update and its author.
 
-**As a** shift manager,  
-**I want** to manage the status of reported issues,  
-**so that** employees can see the current situation.
+## 7. Use Case UC-05 – Manage Issue Status
 
-**Acceptance criteria:**
-- Given that I am a shift manager, when I manage an issue, then I can select one of these three statuses:
-  - Open
-  - Resolved
-  - Cannot be resolved onboard
-- Given that I am an employee without shift manager permissions, when I try to close an issue, then the action is denied.
-- Given that an issue is marked as resolved or cannot be resolved onboard, when the status is saved, then the change is recorded.
+**Primary actor:** Shift Manager
 
-**Priority:** Must
+**Goal:** Change an issue's status and close or finalise it when appropriate.
 
-### US-09 – Carry Open Issues to the Next Departure
+**Preconditions:**
+- The shift manager is logged in.
+- The shift manager has access to the issue.
 
-**As a** shift manager,  
-**I want** open issues to remain available for the next departure,  
-**so that** unresolved problems are not lost during shift handover.
+**Main flow:**
+1. The shift manager opens the issue.
+2. The shift manager reviews the issue information.
+3. The shift manager selects one of the permitted statuses:
+   - Open
+   - Resolved
+   - Cannot be resolved onboard
+4. The system saves the status change.
+5. The system records the change in the issue history.
 
-**Acceptance criteria:**
-- Given that an issue is still open at the end of a departure, when the next departure begins, then the issue remains available for follow-up.
-- Given that an issue is carried forward, when employees view it, then its previous information and history remain available.
-- Given that an issue has been resolved, when the next departure begins, then it is not treated as an open issue.
+**Alternative flows:**
+- If a user without shift manager permissions attempts to close or finalise an issue, the system denies the action.
+- If the issue is outside the shift manager's authorised area, access is denied.
 
-**Priority:** Must
+**Postcondition:** The issue has the selected status and the change is recorded.
 
-### US-10 – Identify Recurring Issues
+## 8. Use Case UC-06 – Carry Open Issues to the Next Departure
 
-**As a** shift manager,  
-**I want** the system to identify recurring issues,  
-**so that** repeated problems can be recognised and investigated.
+**Primary actor:** System
 
-**Acceptance criteria:**
-- Given that two or more issues have the same category and location, when they occur within a 30-day period, then the system identifies them as recurring.
-- Given that the category or location differs, when the system compares issues, then they are not treated as a match under this rule.
-- Given that matching issues are identified, when they are displayed, then the relevant issue records remain accessible.
+**Supporting actor:** Shift Manager
 
-**Priority:** Must
+**Goal:** Ensure that unresolved onboard issues are not lost when a departure ends.
 
-### US-11 – View Recurring Issue Statistics
+**Preconditions:**
+- An onboard departure has ended.
+- There are issues with the status Open.
 
-**As a** route manager,  
-**I want** to see the five most frequent recurring problems for each vessel,  
-**so that** I can identify where service improvements are needed.
+**Main flow:**
+1. The current departure ends.
+2. The system identifies onboard issues that remain Open.
+3. The system makes these issues available for follow-up during the next departure.
+4. The system preserves the original issue information and history.
+5. Authorised staff can continue following up on the issues.
 
-**Acceptance criteria:**
-- Given that I am a route manager, when I open the statistics view, then I can see recurring issues grouped by vessel.
-- Given that recurring issues exist, when the results are displayed, then the five most frequent problems for each vessel are shown.
-- Given that fewer than five recurring problems exist for a vessel, when the results are displayed, then all matching problems are shown.
+**Alternative flows:**
+- Resolved issues are not carried forward as open problems.
+- Terminal issues are handled separately and are not linked to vessel departures.
 
-**Priority:** Must
+**Postcondition:** Open onboard issues remain available for follow-up, with their history preserved.
 
-### US-12 – Create Passenger Information Messages
+## 9. Use Case UC-07 – Identify Recurring Issues
 
-**As a** shift manager,  
-**I want** to create and publish passenger information messages,  
-**so that** passengers can receive relevant service updates.
+**Primary actor:** System
 
-**Acceptance criteria:**
-- Given that I am a shift manager, when I create a passenger message, then I can enter the message text.
-- Given that I enter more than 200 characters, when I try to publish the message, then publication is prevented.
-- Given that I am not a shift manager, when I try to publish a passenger message, then the action is denied.
-- Given that a message is published, when it is displayed, then it contains no more than 200 characters.
+**Supporting actor:** Route Manager
 
-**Priority:** Must
+**Goal:** Identify recurring service problems.
 
-### US-13 – Retain Issue History
+**Preconditions:**
+- Relevant issue records exist.
+- The records contain category, location and date information.
 
-**As a** manager,  
-**I want** issue history to be retained for at least one year,  
-**so that** previous problems and decisions can be reviewed.
+**Main flow:**
+1. The system compares reported issues.
+2. The system checks whether issues have the same category.
+3. The system checks whether issues have the same location.
+4. The system checks whether the issues occurred within a 30-day period.
+5. Issues matching all three conditions are identified as recurring.
 
-**Acceptance criteria:**
-- Given that an issue has been created, when its information is updated, then its relevant history is retained.
-- Given that I have permission to view an issue, when I open its history, then I can review the available recorded information.
-- Given that an issue is older than a few months, when it is still within the one-year retention period, then its history remains available.
+**Alternative flows:**
+- Issues with different categories are not considered a match.
+- Issues with different locations are not considered a match.
+- Issues outside the 30-day period are not considered a match.
 
-**Priority:** Must
+**Postcondition:** Matching recurring issues can be included in the relevant statistics.
 
-### US-14 – Keep Safety Reporting Outside the System
+## 10. Use Case UC-08 – View Recurring Issue Statistics
 
-**As a** Stena Line customer,  
-**I want** safety reporting to remain outside this system,  
-**so that** the service issue system is not used as a replacement for safety procedures.
+**Primary actor:** Route Manager
 
-**Acceptance criteria:**
-- Given that an employee uses the system, when they report a service issue, then the system is intended for service-related problems only.
-- Given that a safety incident occurs, when it needs to be reported, then the employee must use the separate safety reporting process.
-- Given that the system is used, when its scope is described, then safety reporting is clearly stated as out of scope.
+**Goal:** View the five most frequent recurring problems for each vessel.
 
-**Priority:** Must
+**Preconditions:**
+- The route manager is logged in.
+- Relevant recurring issue data is available.
 
----
+**Main flow:**
+1. The route manager opens the statistics view.
+2. The system identifies the vessels within the relevant route.
+3. The system calculates recurring issues according to the agreed matching rule.
+4. The system displays the five most frequent recurring problems for each vessel.
 
-## 3. Misuse Cases
+**Alternative flows:**
+- If there is insufficient data, the system indicates that statistics are unavailable or incomplete.
 
-The following misuse cases describe actions that unauthorised users might attempt. The system should prevent these actions through access control and validation.
+**Postcondition:** The route manager can review recurring problems for each vessel.
 
-### MU-01 – Unauthorised Access to Another Vessel or Terminal
+## 11. Use Case UC-09 – Publish a Passenger Information Message
 
-**As an** unauthorised user,  
-**I want** to view reports belonging to another vessel or terminal,  
-**so that** I can access information outside my responsibility.
+**Primary actor:** Shift Manager
 
-**Expected system response:**
-- The system denies access to information outside the user's assigned vessel or terminal.
-- Users cannot bypass access restrictions by changing a URL or issue identifier.
-- Access restrictions must be enforced by the system, not only by hiding interface elements.
+**Goal:** Publish information for passengers.
 
-**Priority:** Must
+**Preconditions:**
+- The shift manager is logged in.
+- The shift manager has permission to publish passenger information.
 
-### MU-02 – Unauthorised Issue Closure
+**Main flow:**
+1. The shift manager opens the passenger information function.
+2. The shift manager writes a message.
+3. The system checks that the message contains no more than 200 characters.
+4. The shift manager publishes the message.
+5. The system makes the message available through the intended passenger information channel.
 
-**As an** employee without shift manager permissions,  
-**I want** to close an issue,  
-**so that** I can change its status without approval.
+**Alternative flows:**
+- If the message exceeds 200 characters, the system prevents publication and asks the user to shorten it.
+- If a user without shift manager permissions attempts to publish a message, the system denies the action.
 
-**Expected system response:**
-- Only authorised shift managers can close or finalise issues.
-- The system rejects unauthorised status changes.
-- The system records authorised status changes.
+**Postcondition:** A valid passenger information message has been published by an authorised shift manager.
 
-**Priority:** Must
+## 12. Use Case UC-10 – Maintain Issue History
 
-### MU-03 – Unauthorised Passenger Message Publication
+**Primary actor:** System
 
-**As an** unauthorised employee,  
-**I want** to publish a passenger information message,  
-**so that** I can communicate directly with passengers without permission.
+**Goal:** Preserve issue information and history.
 
-**Expected system response:**
-- Only shift managers can publish passenger messages.
-- The system rejects publication attempts from other roles.
-- Messages exceeding 200 characters cannot be published.
+**Preconditions:**
+- An issue has been registered.
 
-**Priority:** Must
+**Main flow:**
+1. The system stores the original issue information.
+2. The system records relevant updates and status changes.
+3. The system associates changes with the responsible employee account.
+4. The system retains issue history for at least one year.
 
-### MU-04 – Unauthorised Modification of Issue Data
+**Postcondition:** Authorised users can access the retained issue history.
 
-**As an** unauthorised user,  
-**I want** to change or manipulate issue information,  
-**so that** I can interfere with the accuracy of reported problems.
+## 13. Security and Scope Rules
 
-**Expected system response:**
-- The system validates user permissions before accepting changes.
-- Users cannot modify information outside their authorised scope.
-- User-submitted text is handled safely and displayed as text rather than executable HTML or script.
-- Relevant changes are associated with the account that performed them.
+- Every employee must use an individual account.
+- Users may only access information within their authorised area.
+- Onboard staff access their assigned vessel.
+- Port staff access their assigned terminal.
+- Only shift managers may close or finalise issues.
+- Only shift managers may publish passenger information messages.
+- Passenger information messages may contain a maximum of 200 characters.
+- Terminal issues must not be linked to vessel departures.
+- Safety reporting is outside the scope of this system and must use the separate safety reporting process.
 
-**Priority:** Must
+## 14. Implementation Note
 
----
+These use cases describe the intended system behaviour based on the customer's confirmed decisions.
 
-## 4. Scope and Customer Rules
-
-The following rules apply across the user stories:
-
-1. Each shift corresponds to one departure.
-2. Each employee uses an individual account and work phone.
-3. Onboard staff access information for their assigned vessel.
-4. Port staff access information for their assigned terminal.
-5. Terminal issues are managed separately and are not linked to departures.
-6. Only shift managers can close issues and publish passenger messages.
-7. The system uses exactly three issue statuses: Open, Resolved and Cannot be resolved onboard.
-8. Recurring issues are matched by the same category and location within 30 days.
-9. Route managers can view the five most frequent recurring issues per vessel.
-10. Passenger messages must not exceed 200 characters.
-11. Issue history must be retained for at least one year.
-12. Safety reporting is outside the system's scope.
-
-## 5. Notes on Implementation
-
-These user stories describe the agreed requirements. They do not claim that every requirement is already implemented in the current prototype.
-
-Authentication, access control, data persistence and history retention must be evaluated separately against the technical limitations of the prototype. In particular, client-side role restrictions alone are not sufficient security for a production system.
+They are requirements and design documentation. Their inclusion does not mean that all described functions have already been implemented or tested in the current prototype.
