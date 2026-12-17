@@ -73,4 +73,64 @@ The customer has established several important operational rules:
 - Only the shift manager may close issues and publish passenger messages.
 - Recurring issues are identified using the same category and location within a 30-day period.
 - Passenger messages must not exceed 200 characters.
-- Issue history must be retained for at least one year
+- Issue history must be retained for at least one year.
+
+These rules form the basis for the system's requirements and permissions.
+
+## 6. Issue Categories and Statuses
+
+The customer has defined six categories for service-related issues:
+
+1. Cabin
+2. Restaurant / Shop
+3. Cleaning
+4. Signage / Finding Your Way
+5. Technology / Wi-Fi
+6. Other
+
+The system uses three issue statuses:
+
+- Open
+- Resolved
+- Cannot Be Resolved Onboard
+
+These statuses help staff understand the current situation and what further action may be needed.
+
+## 7. Scope and Limitations
+
+The system focuses on service and passenger-comfort issues onboard vessels and at port terminals.
+
+The following areas are included:
+
+- Reporting and tracking service issues.
+- Managing issues within the correct vessel or terminal.
+- Following up issues between departures.
+- Identifying recurring issues.
+- Providing managers with an overview of recurring problems.
+- Publishing short passenger information messages.
+
+The following areas are excluded:
+
+- Safety reporting, which must be handled through separate established procedures.
+- General incident or emergency management.
+- Functions that are not part of the customer's agreed requirements.
+
+## 8. Expected Benefits
+
+The expected benefits for Stena Line are:
+
+- Better communication between employees and shifts.
+- Fewer lost or forgotten service issues.
+- Improved visibility of ongoing problems.
+- Less duplicated reporting.
+- Better understanding of recurring service problems.
+- More consistent passenger information.
+- Improved opportunities to prioritise maintenance and service improvements.
+
+## 9. Summary
+
+Stena Line needs a structured and easy-to-use service log that supports employees onboard vessels and at port terminals.
+
+The system must reflect the organisation's operational structure, protect information through role-based access and make it possible to follow issues over time.
+
+The main purpose is to improve the handling of everyday service problems and help Stena Line provide a better passenger experience.
