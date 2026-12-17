@@ -1,15 +1,13 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stena Line - Service Issue Management</title>
+  <title>Stena Line - Service Log</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -25,17 +23,11 @@
       text-align: center;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 25px;
-    }
-
-    header p {
-      margin-bottom: 0;
-    }
+    header h1 { margin: 0; font-size: 25px; }
+    header p { margin-bottom: 0; }
 
     .container {
-      max-width: 1050px;
+      max-width: 1100px;
       margin: 25px auto;
       padding: 0 18px;
     }
@@ -48,10 +40,8 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.07);
     }
 
-    h2 {
-      color: #003b70;
-      margin-top: 0;
-    }
+    h2 { color: #003b70; margin-top: 0; }
+    h3 { color: #003b70; }
 
     label {
       display: block;
@@ -68,10 +58,7 @@
       background: white;
     }
 
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
+    textarea { min-height: 90px; resize: vertical; }
 
     button {
       background: #0067a8;
@@ -84,38 +71,21 @@
       margin-top: 12px;
     }
 
-    button:hover {
-      background: #004d80;
+    button:hover { background: #004d80; }
+
+    button:focus, input:focus, select:focus, textarea:focus {
+      outline: 3px solid #8bc8ef;
+      outline-offset: 2px;
     }
 
-    .logout {
-      background: #b52c36;
-      float: right;
-      margin-top: -5px;
-    }
+    .logout { background: #b52c36; float: right; }
+    .logout:hover { background: #8d1d26; }
 
-    .logout:hover {
-      background: #8d1d26;
-    }
+    .login-box { max-width: 440px; margin: 45px auto; }
+    .login-box button { width: 100%; }
 
-    .login-box {
-      max-width: 440px;
-      margin: 45px auto;
-    }
-
-    .login-box input {
-      margin-bottom: 10px;
-    }
-
-    .login-box button {
-      width: 100%;
-    }
-
-    .error {
-      color: #b52c36;
-      font-weight: bold;
-      margin-top: 12px;
-    }
+    .error { color: #b52c36; font-weight: bold; }
+    .success { color: #176b3a; font-weight: bold; }
 
     .role-banner {
       background: #e4f1fa;
@@ -152,24 +122,9 @@
       margin-bottom: 12px;
     }
 
-    .issue h3 {
-      margin-top: 0;
-      color: #003b70;
-      overflow-wrap: anywhere;
-    }
-
-    .issue p {
-      overflow-wrap: anywhere;
-    }
-
-    .issue-meta {
-      color: #5b6878;
-      font-size: 14px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .issue h3 { margin-top: 0; overflow-wrap: anywhere; }
+    .issue p { overflow-wrap: anywhere; }
+    .issue-meta { color: #5b6878; font-size: 14px; }
 
     .note {
       background: #fff8df;
@@ -189,10 +144,30 @@
       margin-top: 18px;
     }
 
-    .status-label {
-      font-weight: bold;
+    .hidden { display: none !important; }
+
+    .muted { color: #667383; font-size: 14px; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
       margin-top: 12px;
-      display: block;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #dce2e8;
+    }
+
+    th { background: #eaf3fa; }
+
+    .character-count {
+      text-align: right;
+      font-size: 13px;
+      color: #667383;
     }
 
     footer {
@@ -203,15 +178,9 @@
     }
 
     @media (max-width: 600px) {
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .logout {
-        float: none;
-        display: block;
-        margin: 12px 0 0;
-      }
+      .stats { grid-template-columns: 1fr; }
+      .logout { float: none; display: block; }
+      .panel { padding: 16px; }
     }
   </style>
 </head>
@@ -220,33 +189,20 @@
 
 <header>
   <h1>Stena Line</h1>
-  <p>Service Issue Management System</p>
+  <p>Service Log - Service Issue Management</p>
 </header>
 
-<!-- LOGIN SCREEN -->
 <div id="loginScreen" class="container login-box">
   <div class="panel">
     <h2>Employee Login</h2>
-    <p>Sign in using your demo account.</p>
+    <p>Sign in using a demonstration account.</p>
 
     <form id="loginForm">
       <label for="username">Username</label>
-      <input
-        id="username"
-        type="text"
-        required
-        autocomplete="username"
-        placeholder="Enter username"
-      >
+      <input id="username" type="text" required autocomplete="username">
 
       <label for="password">Password</label>
-      <input
-        id="password"
-        type="password"
-        required
-        autocomplete="current-password"
-        placeholder="Enter password"
-      >
+      <input id="password" type="password" required autocomplete="current-password">
 
       <button type="submit">Log in</button>
     </form>
@@ -263,638 +219,747 @@
   </div>
 </div>
 
-<!-- APPLICATION -->
 <main id="appScreen" class="container hidden">
 
-  <div class="panel">
-    <button class="logout" onclick="logout()">Log out</button>
-
-    <h2>Welcome to the Service Dashboard</h2>
-
-    <p id="currentUser"></p>
-
-    <div class="role-banner" id="roleBanner"></div>
-  </div>
-
-  <!-- DASHBOARD -->
   <section class="panel">
+    <button id="logoutButton" class="logout">Log out</button>
+    <h2>Service Dashboard</h2>
+    <p id="currentUser"></p>
+    <div id="roleBanner" class="role-banner"></div>
+  </section>
+
+  <section id="dashboardPanel" class="panel">
     <h2>Dashboard Overview</h2>
-
     <div class="stats">
-
       <div class="stat">
         Total Issues
         <strong id="totalIssues">0</strong>
       </div>
-
       <div class="stat">
         Open Issues
         <strong id="openIssues">0</strong>
       </div>
-
       <div class="stat">
         Resolved Issues
         <strong id="resolvedIssues">0</strong>
       </div>
-
     </div>
   </section>
 
-  <!-- REPORT ISSUE -->
   <section id="reportPanel" class="panel hidden">
+    <h2>Report a Service Issue</h2>
 
-    <h2>Report a New Service Issue</h2>
+    <p id="reportScope" class="muted"></p>
 
     <form id="issueForm">
-
       <label for="issueTitle">Issue Title</label>
-      <input
-        id="issueTitle"
-        type="text"
-        required
-        maxlength="120"
-        placeholder="Example: Coffee machine not working"
-      >
+      <input id="issueTitle" type="text" maxlength="120" required
+        placeholder="Short description of the issue">
 
-      <label for="issueLocation">Location</label>
-      <input
-        id="issueLocation"
-        type="text"
-        required
-        placeholder="Example: Restaurant deck 7"
-      >
-
-      <label for="issueFerry">Ferry / Departure</label>
-      <input
-        id="issueFerry"
-        type="text"
-        required
-        placeholder="Example: Stena Horizon"
-      >
-
-      <label for="issuePriority">Priority</label>
-
-      <select id="issuePriority" required>
-        <option value="Low">Low</option>
-        <option value="Medium" selected>Medium</option>
-        <option value="High">High</option>
+      <label for="issueCategory">Category</label>
+      <select id="issueCategory" required>
+        <option value="">Select category</option>
+        <option value="Cabin">Cabin</option>
+        <option value="Restaurant / Shop">Restaurant / Shop</option>
+        <option value="Cleaning">Cleaning</option>
+        <option value="Signage / Finding Your Way">Signage / Finding Your Way</option>
+        <option value="Technology / Wi-Fi">Technology / Wi-Fi</option>
+        <option value="Other">Other</option>
       </select>
 
-      <label for="issueDescription">Description</label>
+      <label for="issueLocation">Location</label>
+      <input id="issueLocation" type="text" maxlength="120" required
+        placeholder="Example: Deck 5, cabin 510">
 
-      <textarea
-        id="issueDescription"
-        required
-        maxlength="1000"
-        placeholder="Describe the issue..."
-      ></textarea>
+      <label for="issueDescription">Description</label>
+      <textarea id="issueDescription" maxlength="1000" required
+        placeholder="Describe the problem..."></textarea>
 
       <button type="submit">Submit Issue</button>
-
     </form>
 
     <p id="issueFeedback" aria-live="polite"></p>
-
   </section>
 
-  <!-- ISSUE LIST -->
-  <section class="panel">
-
-    <h2>Reported Service Issues</h2>
-
+  <section id="issueListPanel" class="panel hidden">
+    <h2>Reported Issues</h2>
+    <p id="issueListDescription" class="muted"></p>
     <div id="issueList"></div>
-
   </section>
 
-  <!-- SHIFT HANDOVER -->
-  <section id="handoverPanel" class="panel hidden">
-
-    <h2>Shift Handover</h2>
-
-    <p>Write important information for the next shift.</p>
-
-    <label for="handoverText">Handover Note</label>
-
-    <textarea
-      id="handoverText"
-      placeholder="Write handover information here..."
-    ></textarea>
-
-    <button onclick="saveHandover()">
-      Save Handover Note
-    </button>
-
-    <div id="handoverOutput" aria-live="polite"></div>
-
+  <section id="managerPanel" class="panel hidden">
+    <h2>Shift Manager Controls</h2>
+    <p>Only the shift manager can change issue statuses and publish passenger messages.</p>
+    <p class="muted">Status changes are recorded in the demonstration session.</p>
   </section>
 
-  <!-- PASSENGER INFORMATION -->
   <section id="passengerPanel" class="panel hidden">
-
     <h2>Passenger Information</h2>
+    <p>Create and publish a passenger information message.</p>
 
-    <p>Create a passenger information message preview.</p>
+    <form id="passengerForm">
+      <label for="passengerMessage">Passenger Message</label>
+      <textarea id="passengerMessage" maxlength="200" required
+        placeholder="Write a message for passengers..."></textarea>
 
-    <label for="passengerMessage">Passenger Message</label>
+      <div id="characterCount" class="character-count">0 / 200 characters</div>
 
-    <textarea
-      id="passengerMessage"
-      placeholder="Write a message for passengers..."
-    ></textarea>
+      <button type="submit">Publish Message</button>
+    </form>
 
-    <button onclick="previewMessage()">
-      Preview Message
-    </button>
+    <p id="passengerFeedback" aria-live="polite"></p>
+    <div id="publishedMessages"></div>
+  </section>
 
-    <div
-      id="messagePreview"
-      class="note hidden"
-    ></div>
+  <section id="recurringPanel" class="panel hidden">
+    <h2>Recurring Issues by Vessel</h2>
+    <p class="muted">
+      A recurring issue has the same category and location within a 30-day period.
+    </p>
+    <div id="recurringResults"></div>
+  </section>
 
+  <section id="prototypeNotice" class="panel">
+    <h2>Prototype Information</h2>
+    <p>
+      This is a front-end demonstration. Data is held in memory and is lost
+      when the page is refreshed or the session ends.
+    </p>
+    <p>
+      Demo authentication and role restrictions are not suitable for real
+      operational use. A production system requires secure backend
+      authentication, authorisation and persistent storage.
+    </p>
   </section>
 
 </main>
 
 <footer>
-  Stena Line Service Issue Management System
-  - Course Project Prototype
+  Stena Line Service Log - Course Project Prototype
 </footer>
 
 <script>
+"use strict";
 
-  // =====================================
-  // DEMO ACCOUNTS
-  // =====================================
+// -------------------------------------
+// DEMONSTRATION ACCOUNTS
+// Each account has an assigned area.
+// -------------------------------------
 
-  const demoAccounts = {
+const demoAccounts = {
+  "onboard.demo": {
+    password: "OnboardDemo123!",
+    role: "Onboard Staff",
+    vessel: "Stena Horizon"
+  },
+  "port.demo": {
+    password: "PortDemo123!",
+    role: "Port Staff",
+    terminal: "Gothenburg Terminal"
+  },
+  "shift.demo": {
+    password: "ShiftDemo123!",
+    role: "Shift Manager",
+    vessel: "Stena Horizon"
+  },
+  "route.demo": {
+    password: "RouteDemo123!",
+    role: "Route Manager"
+  }
+};
 
-    "onboard.demo": {
-      password: "OnboardDemo123!",
-      role: "Onboard Staff"
-    },
+let currentAccount = null;
+let issues = [];
+let publishedMessages = [];
 
-    "port.demo": {
-      password: "PortDemo123!",
-      role: "Port Staff"
-    },
+// One demonstration departure represents one shift.
+const demoDepartureId = "DEMO-DEP-001";
 
-    "shift.demo": {
-      password: "ShiftDemo123!",
-      role: "Shift Manager"
-    },
+// -------------------------------------
+// SAMPLE ISSUES
+// -------------------------------------
 
-    "route.demo": {
-      password: "RouteDemo123!",
-      role: "Route Manager"
-    }
+function daysAgo(days) {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date.toISOString();
+}
 
+issues = [
+  {
+    id: 1,
+    title: "Cabin door lock not working",
+    category: "Cabin",
+    location: "Deck 5, Cabin 510",
+    description: "The cabin door lock is difficult to open.",
+    status: "Open",
+    areaType: "vessel",
+    vessel: "Stena Horizon",
+    departureId: demoDepartureId,
+    createdAt: daysAgo(2)
+  },
+  {
+    id: 2,
+    title: "Cabin temperature problem",
+    category: "Cabin",
+    location: "Deck 5, Cabin 510",
+    description: "The cabin temperature control is not working.",
+    status: "Open",
+    areaType: "vessel",
+    vessel: "Stena Horizon",
+    departureId: demoDepartureId,
+    createdAt: daysAgo(5)
+  },
+  {
+    id: 3,
+    title: "Wi-Fi connection unstable",
+    category: "Technology / Wi-Fi",
+    location: "Passenger lounge",
+    description: "The Wi-Fi connection is unstable.",
+    status: "Resolved",
+    areaType: "vessel",
+    vessel: "Stena Horizon",
+    departureId: demoDepartureId,
+    createdAt: daysAgo(3)
+  },
+  {
+    id: 4,
+    title: "Terminal direction sign damaged",
+    category: "Signage / Finding Your Way",
+    location: "Gothenburg Terminal, entrance",
+    description: "The direction sign is damaged.",
+    status: "Open",
+    areaType: "terminal",
+    terminal: "Gothenburg Terminal",
+    departureId: null,
+    createdAt: daysAgo(1)
+  },
+  {
+    id: 5,
+    title: "Cabin lighting problem",
+    category: "Cabin",
+    location: "Deck 5, Cabin 510",
+    description: "The cabin light is not working correctly.",
+    status: "Open",
+    areaType: "vessel",
+    vessel: "Stena Horizon",
+    departureId: demoDepartureId,
+    createdAt: daysAgo(10)
+  }
+];
+
+// -------------------------------------
+// ELEMENT HELPERS
+// -------------------------------------
+
+function element(id) {
+  return document.getElementById(id);
+}
+
+function show(elementId, visible) {
+  element(elementId).classList.toggle("hidden", !visible);
+}
+
+function formatDate(value) {
+  return new Date(value).toLocaleDateString();
+}
+
+// -------------------------------------
+// LOGIN
+// -------------------------------------
+
+element("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const username = element("username").value.trim();
+  const password = element("password").value;
+  const account = demoAccounts[username];
+
+  if (!account || account.password !== password) {
+    element("loginError").textContent =
+      "Incorrect username or password. Please try again.";
+    return;
+  }
+
+  currentAccount = {
+    username,
+    role: account.role,
+    vessel: account.vessel || null,
+    terminal: account.terminal || null
   };
 
-  let currentAccount = null;
+  element("loginError").textContent = "";
+  show("loginScreen", false);
+  show("appScreen", true);
 
+  setupRole();
+  renderIssues();
+  updateStats();
+});
 
-  // =====================================
-  // SAMPLE ISSUES
-  // =====================================
+element("logoutButton").addEventListener("click", logout);
 
-  let issues = [
+function logout() {
+  currentAccount = null;
+  show("appScreen", false);
+  show("loginScreen", true);
+  element("loginForm").reset();
+  element("loginError").textContent = "";
+}
 
-    {
-      id: 1,
-      title: "Cabin door lock not working",
-      location: "Cabin deck 5",
-      ferry: "Stena Horizon",
-      priority: "High",
-      description: "The cabin door lock is difficult to open.",
-      status: "Open"
-    },
+// -------------------------------------
+// ROLE AND ACCESS CONTROL
+// -------------------------------------
 
-    {
-      id: 2,
-      title: "Shop opening hours sign",
-      location: "Shopping area",
-      ferry: "Stena Adventurer",
-      priority: "Medium",
-      description: "The opening hours sign needs updating.",
-      status: "Open"
-    },
+function setupRole() {
+  const role = currentAccount.role;
 
-    {
-      id: 3,
-      title: "Terminal direction sign",
-      location: "Port terminal",
-      ferry: "Port area",
-      priority: "Low",
-      description: "The direction sign has been replaced.",
-      status: "Resolved"
+  element("currentUser").textContent =
+    "Logged in as: " + currentAccount.username;
+
+  let description = "Your role: " + role;
+
+  if (currentAccount.vessel) {
+    description += " | Assigned vessel: " + currentAccount.vessel;
+  }
+
+  if (currentAccount.terminal) {
+    description += " | Assigned terminal: " + currentAccount.terminal;
+  }
+
+  element("roleBanner").textContent = description;
+
+  const canReport =
+    role === "Onboard Staff" || role === "Port Staff";
+
+  const canManage = role === "Shift Manager";
+  const isRouteManager = role === "Route Manager";
+
+  show("reportPanel", canReport);
+  show("managerPanel", canManage);
+  show("passengerPanel", canManage);
+  show("recurringPanel", isRouteManager);
+  show("issueListPanel", !isRouteManager);
+  show("dashboardPanel", !isRouteManager);
+
+  if (role === "Onboard Staff") {
+    element("reportScope").textContent =
+      "New issues will be reported for " + currentAccount.vessel + ".";
+  } else if (role === "Port Staff") {
+    element("reportScope").textContent =
+      "New issues will be reported for " + currentAccount.terminal + ".";
+  }
+
+  element("issueFeedback").textContent = "";
+  element("passengerFeedback").textContent = "";
+
+  renderMessages();
+  renderRecurringIssues();
+}
+
+// -------------------------------------
+// AREA FILTERING
+// -------------------------------------
+
+function getVisibleIssues() {
+  if (!currentAccount) return [];
+
+  if (currentAccount.role === "Onboard Staff") {
+    return issues.filter(issue =>
+      issue.areaType === "vessel" &&
+      issue.vessel === currentAccount.vessel
+    );
+  }
+
+  if (currentAccount.role === "Port Staff") {
+    return issues.filter(issue =>
+      issue.areaType === "terminal" &&
+      issue.terminal === currentAccount.terminal
+    );
+  }
+
+  if (currentAccount.role === "Shift Manager") {
+    return issues.filter(issue =>
+      issue.areaType === "vessel" &&
+      issue.vessel === currentAccount.vessel
+    );
+  }
+
+  return [];
+}
+
+// -------------------------------------
+// REPORTING ISSUES
+// -------------------------------------
+
+element("issueForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!currentAccount) return;
+
+  const role = currentAccount.role;
+
+  if (role !== "Onboard Staff" && role !== "Port Staff") {
+    return;
+  }
+
+  const title = element("issueTitle").value.trim();
+  const category = element("issueCategory").value;
+  const location = element("issueLocation").value.trim();
+  const description = element("issueDescription").value.trim();
+
+  if (!title || !category || !location || !description) {
+    element("issueFeedback").textContent =
+      "Please complete all required fields.";
+    return;
+  }
+
+  const newIssue = {
+    id: Date.now(),
+    title,
+    category,
+    location,
+    description,
+    status: "Open",
+    reporter: currentAccount.username,
+    createdAt: new Date().toISOString(),
+    departureId: role === "Onboard Staff" ? demoDepartureId : null,
+    areaType: role === "Onboard Staff" ? "vessel" : "terminal",
+    vessel: role === "Onboard Staff" ? currentAccount.vessel : null,
+    terminal: role === "Port Staff" ? currentAccount.terminal : null
+  };
+
+  issues.unshift(newIssue);
+
+  element("issueForm").reset();
+  element("issueFeedback").textContent = "Issue submitted successfully.";
+
+  renderIssues();
+  updateStats();
+  renderRecurringIssues();
+});
+
+// -------------------------------------
+// DISPLAY ISSUES
+// -------------------------------------
+
+function renderIssues() {
+  const list = element("issueList");
+  list.replaceChildren();
+
+  const visibleIssues = getVisibleIssues();
+
+  if (currentAccount.role === "Onboard Staff") {
+    element("issueListDescription").textContent =
+      "Showing issues for " + currentAccount.vessel + ".";
+  } else if (currentAccount.role === "Port Staff") {
+    element("issueListDescription").textContent =
+      "Showing issues for " + currentAccount.terminal + ".";
+  } else {
+    element("issueListDescription").textContent =
+      "Showing issues within your authorised management area.";
+  }
+
+  if (visibleIssues.length === 0) {
+    const empty = document.createElement("p");
+    empty.textContent = "No issues are currently available in this area.";
+    list.appendChild(empty);
+    return;
+  }
+
+  visibleIssues.forEach(issue => {
+    const card = document.createElement("article");
+    card.className = "issue";
+
+    const title = document.createElement("h3");
+    title.textContent = issue.title;
+
+    const category = document.createElement("p");
+    category.textContent = "Category: " + issue.category;
+
+    const location = document.createElement("p");
+    location.textContent = "Location: " + issue.location;
+
+    const area = document.createElement("p");
+    area.textContent = issue.areaType === "vessel"
+      ? "Vessel: " + issue.vessel + " | Departure: " + issue.departureId
+      : "Terminal: " + issue.terminal;
+
+    const description = document.createElement("p");
+    description.textContent = "Description: " + issue.description;
+
+    const status = document.createElement("p");
+    status.className = "issue-meta";
+    status.textContent =
+      "Status: " + issue.status + " | Reported: " + formatDate(issue.createdAt);
+
+    card.append(title, category, location, area, description, status);
+
+    if (currentAccount.role === "Shift Manager") {
+      const label = document.createElement("label");
+      label.textContent = "Update status";
+
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Issue status");
+
+      const statuses = [
+        "Open",
+        "Resolved",
+        "Cannot Be Resolved Onboard"
+      ];
+
+      statuses.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        option.selected = issue.status === value;
+        select.appendChild(option);
+      });
+
+      select.addEventListener("change", function() {
+        issue.status = select.value;
+        issue.updatedAt = new Date().toISOString();
+        renderIssues();
+        updateStats();
+      });
+
+      card.append(label, select);
     }
 
-  ];
+    list.appendChild(card);
+  });
+}
 
+// -------------------------------------
+// DASHBOARD STATISTICS
+// -------------------------------------
 
-  // =====================================
-  // LOGIN FUNCTION
-  // =====================================
-
-  document
-    .getElementById("loginForm")
-    .addEventListener("submit", function(event) {
-
-      event.preventDefault();
-
-      const username = document
-        .getElementById("username")
-        .value
-        .trim();
-
-      const password = document
-        .getElementById("password")
-        .value;
-
-      const account = demoAccounts[username];
-
-      if (!account || account.password !== password) {
-
-        document.getElementById("loginError").textContent =
-          "Incorrect username or password. Please try again.";
-
-        return;
-      }
-
-      currentAccount = {
-        username: username,
-        role: account.role
-      };
-
-      document.getElementById("loginError").textContent = "";
-
-      document.getElementById("loginScreen")
-        .classList.add("hidden");
-
-      document.getElementById("appScreen")
-        .classList.remove("hidden");
-
-      setupRole();
-
-      renderIssues();
-
-      updateStats();
-
-    });
-
-
-  // =====================================
-  // ROLE PERMISSIONS
-  // =====================================
-
-  function setupRole() {
-
-    const role = currentAccount.role;
-
-    document.getElementById("currentUser").textContent =
-      "Logged in as: " + currentAccount.username;
-
-    document.getElementById("roleBanner").textContent =
-      "Your role: " + role;
-
-    const canReport =
-      role === "Onboard Staff" ||
-      role === "Port Staff";
-
-    const canManage =
-      role === "Shift Manager";
-
-    const canViewPassenger =
-      role === "Route Manager";
-
-    document.getElementById("reportPanel")
-      .classList.toggle("hidden", !canReport);
-
-    document.getElementById("handoverPanel")
-      .classList.toggle("hidden", !canManage);
-
-    document.getElementById("passengerPanel")
-      .classList.toggle("hidden", !canViewPassenger);
-
-    document.getElementById("issueFeedback").textContent = "";
-
-    document.getElementById("handoverOutput").textContent = "";
-
-    document.getElementById("messagePreview").textContent = "";
-
-    document.getElementById("messagePreview")
-      .classList.add("hidden");
-
+function updateStats() {
+  if (!currentAccount || currentAccount.role === "Route Manager") {
+    return;
   }
 
+  const visibleIssues = getVisibleIssues();
 
-  // =====================================
-  // LOG OUT
-  // =====================================
+  const total = visibleIssues.length;
+  const resolved = visibleIssues.filter(issue =>
+    issue.status === "Resolved"
+  ).length;
 
-  function logout() {
+  const open = visibleIssues.filter(issue =>
+    issue.status === "Open"
+  ).length;
 
-    currentAccount = null;
+  element("totalIssues").textContent = total;
+  element("openIssues").textContent = open;
+  element("resolvedIssues").textContent = resolved;
+}
 
-    document.getElementById("appScreen")
-      .classList.add("hidden");
+// -------------------------------------
+// PASSENGER MESSAGES
+// Only Shift Manager may publish.
+// -------------------------------------
 
-    document.getElementById("loginScreen")
-      .classList.remove("hidden");
+element("passengerMessage").addEventListener("input", function() {
+  element("characterCount").textContent =
+    element("passengerMessage").value.length + " / 200 characters";
+});
 
-    document.getElementById("loginForm").reset();
+element("passengerForm").addEventListener("submit", function(event) {
+  event.preventDefault();
 
-    document.getElementById("loginError").textContent = "";
-
+  if (!currentAccount || currentAccount.role !== "Shift Manager") {
+    return;
   }
 
+  const message = element("passengerMessage").value.trim();
 
-  // =====================================
-  // REPORT ISSUE
-  // =====================================
+  if (!message) {
+    element("passengerFeedback").textContent =
+      "Please enter a message.";
+    return;
+  }
 
-  document
-    .getElementById("issueForm")
-    .addEventListener("submit", function(event) {
+  if (message.length > 200) {
+    element("passengerFeedback").textContent =
+      "The message cannot exceed 200 characters.";
+    return;
+  }
 
-      event.preventDefault();
+  publishedMessages.unshift({
+    text: message,
+    author: currentAccount.username,
+    publishedAt: new Date().toISOString()
+  });
 
-      if (
-        !currentAccount ||
-        (
-          currentAccount.role !== "Onboard Staff" &&
-          currentAccount.role !== "Port Staff"
-        )
-      ) {
-        return;
-      }
+  element("passengerForm").reset();
+  element("characterCount").textContent = "0 / 200 characters";
+  element("passengerFeedback").textContent =
+    "Message published in the demonstration session.";
 
-      const newIssue = {
+  renderMessages();
+});
 
-        id: Date.now(),
+function renderMessages() {
+  const container = element("publishedMessages");
+  container.replaceChildren();
 
-        title: document
-          .getElementById("issueTitle")
-          .value
-          .trim(),
+  publishedMessages.forEach(message => {
+    const card = document.createElement("div");
+    card.className = "note";
 
-        location: document
-          .getElementById("issueLocation")
-          .value
-          .trim(),
+    const text = document.createElement("p");
+    text.textContent = message.text;
 
-        ferry: document
-          .getElementById("issueFerry")
-          .value
-          .trim(),
+    const meta = document.createElement("p");
+    meta.className = "muted";
+    meta.textContent =
+      "Published by " + message.author + " on " +
+      new Date(message.publishedAt).toLocaleString();
 
-        priority: document
-          .getElementById("issuePriority")
-          .value,
+    card.append(text, meta);
+    container.appendChild(card);
+  });
+}
 
-        description: document
-          .getElementById("issueDescription")
-          .value
-          .trim(),
+// -------------------------------------
+// RECURRING ISSUE IDENTIFICATION
+// Same category + location within 30 days.
+// -------------------------------------
 
-        status: "Open"
+function findRecurringIssues(vesselIssues) {
+  const groups = new Map();
 
-      };
+  vesselIssues.forEach(issue => {
+    const key = issue.category + "|" +
+      issue.location.trim().toLowerCase();
 
-      if (
-        !newIssue.title ||
-        !newIssue.location ||
-        !newIssue.ferry ||
-        !newIssue.description
-      ) {
-        return;
-      }
+    if (!groups.has(key)) {
+      groups.set(key, []);
+    }
 
-      issues.unshift(newIssue);
+    groups.get(key).push(issue);
+  });
 
-      document.getElementById("issueForm").reset();
+  const recurring = [];
 
-      document.getElementById("issueFeedback").textContent =
-        "Issue submitted successfully.";
+  groups.forEach(group => {
+    if (group.length < 2) return;
 
-      renderIssues();
+    const sorted = group.slice().sort((a, b) =>
+      new Date(a.createdAt) - new Date(b.createdAt)
+    );
 
-      updateStats();
+    let matches = 0;
 
-    });
+    for (let i = 0; i < sorted.length; i++) {
+      const firstDate = new Date(sorted[i].createdAt);
 
-
-  // =====================================
-  // DISPLAY ISSUES
-  // =====================================
-
-  function renderIssues() {
-
-    const issueList = document.getElementById("issueList");
-
-    issueList.replaceChildren();
-
-    issues.forEach(function(issue) {
-
-      const card = document.createElement("article");
-
-      card.className = "issue";
-
-      const title = document.createElement("h3");
-
-      title.textContent = issue.title;
-
-      const location = document.createElement("p");
-
-      location.textContent = "Location: " + issue.location;
-
-      const ferry = document.createElement("p");
-
-      ferry.textContent = "Ferry / Departure: " + issue.ferry;
-
-      const priority = document.createElement("p");
-
-      priority.textContent = "Priority: " + issue.priority;
-
-      const description = document.createElement("p");
-
-      description.textContent = "Description: " + issue.description;
-
-      const statusLabel = document.createElement("label");
-
-      statusLabel.className = "status-label";
-
-      statusLabel.textContent = "Status";
-
-      card.append(
-        title,
-        location,
-        ferry,
-        priority,
-        description
-      );
-
-
-      // SHIFT MANAGER CAN UPDATE STATUS
-
-      if (
-        currentAccount &&
-        currentAccount.role === "Shift Manager"
-      ) {
-
-        const statusSelect = document.createElement("select");
-
-        statusSelect.setAttribute(
-          "aria-label",
-          "Issue status"
+      const matchingIssues = sorted.filter(other => {
+        const otherDate = new Date(other.createdAt);
+        const difference = Math.abs(
+          otherDate.getTime() - firstDate.getTime()
         );
 
-        ["Open", "In Progress", "Resolved"].forEach(
-          function(status) {
+        return difference <= 30 * 24 * 60 * 60 * 1000;
+      });
 
-            const option = document.createElement("option");
-
-            option.value = status;
-
-            option.textContent = status;
-
-            if (issue.status === status) {
-              option.selected = true;
-            }
-
-            statusSelect.appendChild(option);
-
-          }
-        );
-
-        statusSelect.addEventListener("change", function() {
-
-          issue.status = statusSelect.value;
-
-          updateStats();
-
-        });
-
-        card.append(statusLabel, statusSelect);
-
-      } else {
-
-        const statusText = document.createElement("p");
-
-        statusText.className = "issue-meta";
-
-        statusText.textContent = "Status: " + issue.status;
-
-        card.appendChild(statusText);
-
+      if (matchingIssues.length >= 2) {
+        matches = Math.max(matches, matchingIssues.length);
       }
+    }
 
-      issueList.appendChild(card);
+    if (matches >= 2) {
+      recurring.push({
+        category: sorted[0].category,
+        location: sorted[0].location,
+        count: matches,
+        vessel: sorted[0].vessel
+      });
+    }
+  });
 
+  return recurring;
+}
+
+function renderRecurringIssues() {
+  const container = element("recurringResults");
+  container.replaceChildren();
+
+  if (!currentAccount || currentAccount.role !== "Route Manager") {
+    return;
+  }
+
+  const vessels = [...new Set(
+    issues
+      .filter(issue => issue.areaType === "vessel")
+      .map(issue => issue.vessel)
+  )];
+
+  if (vessels.length === 0) {
+    container.textContent = "No vessel issues are available.";
+    return;
+  }
+
+  vessels.forEach(vessel => {
+    const heading = document.createElement("h3");
+    heading.textContent = vessel;
+    container.appendChild(heading);
+
+    const vesselIssues = issues.filter(issue =>
+      issue.areaType === "vessel" &&
+      issue.vessel === vessel
+    );
+
+    const recurring = findRecurringIssues(vesselIssues)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5);
+
+    if (recurring.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "No recurring issues identified in the sample data.";
+      container.appendChild(empty);
+      return;
+    }
+
+    const table = document.createElement("table");
+    const headerRow = document.createElement("tr");
+
+    ["Category", "Location", "Occurrences"].forEach(text => {
+      const th = document.createElement("th");
+      th.textContent = text;
+      headerRow.appendChild(th);
     });
 
-  }
+    const thead = document.createElement("thead");
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
 
+    const tbody = document.createElement("tbody");
 
-  // =====================================
-  // UPDATE DASHBOARD STATISTICS
-  // =====================================
+    recurring.forEach(item => {
+      const row = document.createElement("tr");
 
-  function updateStats() {
+      [item.category, item.location, item.count].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
 
-    const total = issues.length;
+      tbody.appendChild(row);
+    });
 
-    const resolved = issues.filter(function(issue) {
+    table.appendChild(tbody);
 
-      return issue.status === "Resolved";
-
-    }).length;
-
-    const open = total - resolved;
-
-    document.getElementById("totalIssues").textContent = total;
-
-    document.getElementById("openIssues").textContent = open;
-
-    document.getElementById("resolvedIssues").textContent = resolved;
-
-  }
-
-
-  // =====================================
-  // SAVE HANDOVER NOTE
-  // =====================================
-
-  function saveHandover() {
-
-    if (
-      !currentAccount ||
-      currentAccount.role !== "Shift Manager"
-    ) {
-      return;
-    }
-
-    const note = document
-      .getElementById("handoverText")
-      .value
-      .trim();
-
-    if (!note) {
-
-      document.getElementById("handoverOutput").textContent =
-        "Please write a note before saving.";
-
-      return;
-    }
-
-    const output = document.createElement("div");
-
-    output.className = "note";
-
-    output.textContent = "Saved handover note: " + note;
-
-    const container = document.getElementById("handoverOutput");
-
-    container.replaceChildren(output);
-
-  }
-
-
-  // =====================================
-  // PASSENGER INFORMATION
-  // =====================================
-
-  function previewMessage() {
-
-    if (
-      !currentAccount ||
-      currentAccount.role !== "Route Manager"
-    ) {
-      return;
-    }
-
-    const message = document
-      .getElementById("passengerMessage")
-      .value
-      .trim();
-
-    const preview = document.getElementById("messagePreview");
-
-    if (!message) {
-
-      preview.textContent = "Please enter a message first.";
-
-    } else {
-
-      preview.textContent = message;
-
-    }
-
-    preview.classList.remove("hidden");
-
-  }
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-wrap";
+    wrapper.appendChild(table);
+    container.appendChild(wrapper);
+  });
+}
 
 </script>
 
 </body>
 </html>
+```
