@@ -14,11 +14,11 @@ The Stena Line Service Log is intended to be a web-based application that can be
 
 The proposed system consists of the following main parts:
 
-- Frontend: The user interface used to report, view and manage issues.
-- Backend: The application logic that processes requests and enforces business rules.
-- Database: Stores users, roles, issues, updates and issue history.
-- Authentication: Identifies employees using individual accounts.
-- Authorisation: Controls which data and actions each user can access.
+- **Frontend:** The user interface used to report, view and manage issues.
+- **Backend:** The application logic that processes requests and enforces business rules.
+- **Database:** Stores users, roles, issues, updates and issue history.
+- **Authentication:** Identifies employees using individual accounts.
+- **Authorisation:** Controls which data and actions each user can access.
 
 The frontend must not be treated as the only security layer. Important permissions and business rules must also be enforced by the backend.
 
@@ -38,7 +38,7 @@ Access must be restricted by both role and authorised area.
 - Can report onboard issues.
 - Can view issues belonging to their assigned vessel.
 - Can add permitted updates.
-- Cannot close or finalise issues unless also authorised as a shift manager.
+- Cannot close or finalise issues.
 
 ### Port Staff
 
@@ -49,16 +49,42 @@ Access must be restricted by both role and authorised area.
 
 ### Shift Manager
 
-- Can review and manage issues within their authorised area.
+- Can review and manage issues within their authorised vessel.
 - Is the only role permitted to close or finalise issues.
 - Is the only role permitted to publish passenger information messages.
 
 ### Route Manager
 
 - Can view recurring issue statistics for relevant vessels.
-- Does not automatically receive permission to close issues or publish passenger messages.
+- Can view the five most frequently recurring problems per vessel.
+- Cannot close or finalise issues.
+- Cannot publish passenger messages.
 
-All employees must use individual accounts. Actions and updates must be associated with the account responsible for them.
+### Permission Matrix
+
+The following matrix defines the permissions for each user role.
+
+| Action | Onboard Staff | Port Staff | Shift Manager | Route Manager |
+|---|---|---|---|---|
+| Report onboard issue | Yes | No | Yes | No |
+| Report terminal issue | No | Yes | No | No |
+| View onboard issues | Assigned vessel | No | Authorised vessel | Recurring statistics |
+| View terminal issues | No | Assigned terminal | No | No |
+| Add issue updates | Assigned vessel | Assigned terminal | Authorised vessel | No |
+| Close or finalise issues | No | No | Yes | No |
+| Publish passenger messages | No | No | Yes | No |
+| View top five recurring problems per vessel | No | No | No | Yes |
+
+### Access Control Rules
+
+- Each employee must use an individual account.
+- Onboard staff can only access information belonging to their assigned vessel.
+- Port staff can only access information belonging to their assigned terminal.
+- Shift managers can manage issues and publish passenger messages within their authorised vessel.
+- Route managers can access recurring issue statistics but cannot close issues or publish passenger messages.
+- Terminal issues must remain separate from vessel departures.
+- Permissions must be checked by the backend, not only by the frontend.
+- Each action must be associated with the employee account responsible for it.
 
 ## 4. Issue Data Structure
 
@@ -73,7 +99,7 @@ Proposed issue fields:
 | Description | Detailed information about the problem. |
 | Category | One of the six approved categories. |
 | Location | The location where the problem occurred. |
-| Status | Open, Resolved or Cannot be resolved onboard. |
+| Status | Open, Resolved or Cannot Be Resolved Onboard. |
 | Reporter ID | Employee account that reported the issue. |
 | Created At | Date and time when the issue was reported. |
 | Updated At | Date and time of the latest update. |
@@ -227,7 +253,7 @@ Important test cases include:
 
 ## 12. Success Metrics
 
-The system should meet the following two measurable targets:
+The system should meet the following two measurable targets.
 
 ### Metric 1 – Open Issue Handover
 
