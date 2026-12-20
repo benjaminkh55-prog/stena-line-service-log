@@ -136,7 +136,7 @@ The following documents describe the project and its requirements.
 | [Issue Workflow](docs/05-workflow.md) | Issue statuses, handover and recurring issues. |
 | [Decisions and Assumptions](docs/06-questions-and-assumptions.md) | Confirmed customer decisions and unresolved questions. |
 | [Technical Plan](docs/06-teknisk-plan.md) | Proposed architecture, data structure, security and testing. |
-| [AI Usage Log](AI-log.md) | Documentation of AI assistance used during the project. |
+| [AI Usage Log](docs/AI-log.md) | Documentation of AI assistance used during the project. |
 
 ## 10. Testing the Prototype
 
